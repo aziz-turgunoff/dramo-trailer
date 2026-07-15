@@ -1,0 +1,20 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local runtime artifacts
+cache/
+out/
+output/
+temp_work/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+
+# Claude / local tooling
+.claude/

@@ -1,0 +1,137 @@
+{
+  "templates": [
+    {
+      "id": "mystery_thriller",
+      "name": "Mystery/Thriller",
+      "description": "Suspenseful and dramatic narration for mystery and thriller series",
+      "script": "Imagine waking up in a world where nothing is as it seems. Meet our hero, an ordinary person thrust into an extraordinary situation. When a mysterious event shatters their reality, they must uncover the truth before it's too late. Every clue leads to more questions. Every answer reveals a darker secret. Racing against time, they discover that the real danger was closer than they ever imagined. And just when they think they've found the truth, everything changes. Don't miss what happens next! Watch the complete series with premium dubbing on Dramo Club dot com."
+    },
+    {
+      "id": "romance_drama",
+      "name": "Romance/Drama",
+      "description": "Emotional and heartfelt narration for romantic dramas",
+      "script": "What would you do if you fell in love with someone you could never have? Meet our protagonist, someone who's given up on love, until fate intervenes. When they meet that special someone, everything changes. But love is never simple. As their connection deepens, they face impossible choices. Will they follow their heart and risk everything? Or walk away from the love of their life? Experience the emotional journey as they discover that true love is worth fighting for, no matter the cost. Stream all episodes with crystal-clear dubbing exclusively on Dramo Club. Your next obsession awaits!"
+    },
+    {
+      "id": "action_adventure",
+      "name": "Action/Adventure",
+      "description": "High-energy narration for action-packed series",
+      "script": "One person. One mission. Zero chance of survival. Our hero was just living an ordinary life until everything went wrong. Betrayed, abandoned, and left with nothing to lose. Now they're on the run, hunted by powerful enemies. With nowhere to turn and time running out, they must fight back. Armed with determination and skill, they tear through every obstacle, uncovering a conspiracy that goes deeper than anyone imagined. But when they discover who's really behind it all, the truth will shake them to their core. Witness the explosive action! Binge the entire series in stunning quality with professional dubbing on Dramo Club. The adventure starts now!"
+    },
+    {
+      "id": "comedy_lighthearted",
+      "name": "Comedy/Lighthearted",
+      "description": "Fun and upbeat narration for comedy series",
+      "script": "Ever wondered what happens when ordinary people find themselves in the most ridiculous situations? Meet our lovable characters who are about to have the craziest adventure of their lives. From hilarious misunderstandings to unexpected friendships, every moment is packed with laughter. Watch as they navigate through chaos, creating unforgettable memories along the way. With witty dialogue and heartwarming moments, this series will have you laughing from start to finish. Ready for a good time? Watch all episodes with top-quality dubbing on Dramo Club dot com. Get ready to laugh until it hurts!"
+    },
+    {
+      "id": "family_drama",
+      "name": "Family Drama",
+      "description": "Warm and relatable narration for family-centered stories",
+      "script": "Family. It's complicated, messy, and sometimes painful. But it's also where we find our greatest strength. Follow this family as they navigate life's challenges together. From secrets that threaten to tear them apart to moments of unconditional love that bring them closer. Every member has a story. Every story reveals a truth. Watch as they learn that no matter how far apart they drift, family is the bond that can never be broken. Experience the heartwarming journey! Stream the complete series with premium dubbing in multiple languages on Dramo Club. Because family matters."
+    },
+    {
+      "id": "supernatural_fantasy",
+      "name": "Supernatural/Fantasy",
+      "description": "Mystical and intriguing narration for fantasy series",
+      "script": "In a world where magic exists and nothing is impossible, one person will discover their true destiny. Chosen by forces beyond their understanding, they must embrace powers they never knew they had. As ancient prophecies unfold and dark forces rise, they'll face challenges that will test everything they believe. With allies by their side and enemies lurking in the shadows, the battle between light and darkness begins. Will they rise to become the hero the world needs? Or will darkness prevail? Enter a world of magic and wonder! Watch the epic saga with stunning dubbing on Dramo Club dot com. Your adventure awaits!"
+    },
+    {
+      "id": "crime_investigation",
+      "name": "Crime/Investigation",
+      "description": "Intense and gripping narration for crime dramas",
+      "script": "A crime that shocked the nation. A detective determined to find the truth. When a mysterious case lands on their desk, they know this is unlike anything they've faced before. Every piece of evidence leads to more questions. Every witness has something to hide. As they dig deeper into the investigation, they uncover a web of lies, corruption, and betrayal. The closer they get to the truth, the more dangerous it becomes. In a race against time, they must solve the case before the killer strikes again. Can they catch the culprit before it's too late? Unravel the mystery! Watch the thrilling series with professional dubbing on Dramo Club. The truth is waiting."
+    },
+    {
+      "id": "historical_period",
+      "name": "Historical/Period Drama",
+      "description": "Epic and dramatic narration for historical series",
+      "script": "Journey back to a time of honor, betrayal, and destiny. In an era where power meant everything and loyalty was tested at every turn, one person's choices will change the course of history. From grand palaces to battlefields, witness a story of ambition, love, and sacrifice. As kingdoms rise and fall, alliances are forged and broken. Through triumph and tragedy, they'll discover that true greatness comes at a price. Will they leave their mark on history? Or be forgotten by time? Step into the past! Experience the epic historical drama with premium dubbing on Dramo Club dot com. History comes alive!"
+    },
+    {
+      "id": "teen_young_adult",
+      "name": "Teen/Young Adult",
+      "description": "Relatable and energetic narration for teen dramas",
+      "script": "High school. Where friendships are tested, hearts are broken, and life-changing decisions are made. Follow these teens as they navigate the chaos of growing up. From first loves to crushing disappointments, from finding themselves to losing their way. Every day brings new drama, new challenges, and new discoveries. Watch as they learn that being yourself is the hardest and most important thing you'll ever do. With unforgettable characters and stories that hit close to home, this is the series everyone's talking about. Ready to relive the drama? Stream all episodes with amazing dubbing on Dramo Club. Your teen years, reimagined!"
+    },
+    {
+      "id": "medical_hospital",
+      "name": "Medical/Hospital Drama",
+      "description": "Intense and emotional narration for medical series",
+      "script": "In the halls of this hospital, every second counts. Lives hang in the balance. Decisions must be made in an instant. Follow the dedicated doctors and nurses who face impossible choices every day. From life-saving surgeries to heartbreaking losses, they give everything to save their patients. But behind the white coats are real people with their own struggles, dreams, and fears. Watch as they fight not just for their patients' lives, but for their own humanity in a world where death is always one heartbeat away. Experience the intensity! Watch the gripping medical drama with top-tier dubbing on Dramo Club dot com. Every life matters."
+    },
+    {
+      "id": "short_teaser_30sec",
+      "name": "Short Teaser (30 seconds)",
+      "description": "Quick, punchy narration for short-form content",
+      "script": "One moment. One choice. Everything changes. Watch as ordinary people face extraordinary circumstances. Love, betrayal, secrets, and lies. Every episode brings shocking twists you won't see coming. This is the series everyone's obsessed with. Ready to find out why? Stream now on Dramo Club with premium dubbing. Your next addiction starts here!"
+    },
+    {
+      "id": "binge_worthy_promo",
+      "name": "Binge-Worthy Promo",
+      "description": "Exciting narration to encourage binge-watching",
+      "script": "Warning: This series is dangerously addictive. Once you start, you won't be able to stop. With jaw-dropping plot twists, unforgettable characters, and non-stop drama, every episode leaves you wanting more. Viewers around the world are already hooked. The question is, are you ready to join them? All episodes available now with professional dubbing in multiple languages. No waiting. No commercials. Just pure entertainment. Binge the entire series today on Dramo Club dot com. But don't say we didn't warn you!"
+    }
+  ],
+  "customization_tips": [
+    "Replace 'our hero/protagonist' with actual character names",
+    "Add specific plot points from your series",
+    "Adjust tone based on your target audience",
+    "Keep it under 90 seconds for trailers",
+    "Use 30-second version for social media shorts",
+    "Add your series title in the call-to-action",
+    "Emphasize unique selling points of your show"
+  ],
+  "voice_recommendations": {
+    "mystery_thriller": {
+      "gender": "Male",
+      "rate": "+5%",
+      "tone": "Deep and mysterious"
+    },
+    "romance_drama": {
+      "gender": "Female",
+      "rate": "+0%",
+      "tone": "Warm and emotional"
+    },
+    "action_adventure": {
+      "gender": "Male",
+      "rate": "+15%",
+      "tone": "Energetic and intense"
+    },
+    "comedy_lighthearted": {
+      "gender": "Female",
+      "rate": "+10%",
+      "tone": "Upbeat and cheerful"
+    },
+    "family_drama": {
+      "gender": "Female",
+      "rate": "+0%",
+      "tone": "Warm and relatable"
+    },
+    "supernatural_fantasy": {
+      "gender": "Male",
+      "rate": "+5%",
+      "tone": "Mystical and dramatic"
+    },
+    "crime_investigation": {
+      "gender": "Male",
+      "rate": "+10%",
+      "tone": "Intense and urgent"
+    },
+    "historical_period": {
+      "gender": "Male",
+      "rate": "+0%",
+      "tone": "Epic and authoritative"
+    },
+    "teen_young_adult": {
+      "gender": "Female",
+      "rate": "+10%",
+      "tone": "Relatable and energetic"
+    },
+    "medical_hospital": {
+      "gender": "Male",
+      "rate": "+5%",
+      "tone": "Serious and professional"
+    }
+  }
+}

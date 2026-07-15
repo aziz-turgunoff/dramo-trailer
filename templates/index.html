@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dramo Club — Trailer Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Tokens ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0c0c14;
+      --bg-card:   rgba(255, 255, 255, 0.04);
+      --bg-card-2: rgba(255, 255, 255, 0.07);
+      --border:    rgba(255, 255, 255, 0.08);
+      --text:      #e8e8f0;
+      --text-dim:  #8888a4;
+      --accent:    #f55b9a;
+      --accent2:   #f7a84b;
+      --gradient:  linear-gradient(135deg, #f55b9a 0%, #f7a84b 100%);
+      --radius:    14px;
+      --radius-sm: 10px;
+      --shadow:    0 8px 32px rgba(0,0,0,.45);
+      --transition: .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Ambient glow background ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%; left: -10%;
+      width: 60%; height: 60%;
+      background: radial-gradient(circle, rgba(245,91,154,.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -20%; right: -10%;
+      width: 50%; height: 50%;
+      background: radial-gradient(circle, rgba(247,168,75,.10) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ──────────────────────────────────────────────── */
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ── Header ──────────────────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .header-logo {
+      width: 200px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 4px 20px rgba(245,91,154,.35));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -.02em;
+    }
+    .header p {
+      color: var(--text-dim);
+      font-size: .88rem;
+      margin-top: 6px;
+    }
+
+    /* ── Card ─────────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition);
+    }
+    .card:hover { border-color: rgba(245,91,154,.18); }
+
+    .card-title {
+      font-size: .78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: inline-block;
+    }
+
+    /* ── Form elements ───────────────────────────────────────── */
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .input-group input {
+      flex: 1;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: inherit;
+      font-size: .9rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245,91,154,.15);
+    }
+    input::placeholder {
+      color: rgba(136,136,164,.5);
+    }
+    input[type="number"] {
+      width: 120px;
+      text-align: center;
+    }
+
+    /* ── Buttons ──────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(245,91,154,.30);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 6px 28px rgba(245,91,154,.45);
+      transform: translateY(-1px);
+    }
+
+    /* ── Scan Results ─────────────────────────────────────────── */
+    .scan-info {
+      background: var(--bg-card-2);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .scan-info.visible { display: block; }
+
+    .scan-info .series-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .scan-info .meta {
+      font-size: .82rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Language checkboxes ──────────────────────────────────── */
+    .lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .lang-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+      user-select: none;
+    }
+    .lang-chip:hover {
+      border-color: rgba(245,91,154,.3);
+    }
+    .lang-chip input {
+      accent-color: var(--accent);
+      width: 16px; height: 16px;
+      cursor: pointer;
+    }
+    .lang-chip.checked {
+      border-color: var(--accent);
+      background: rgba(245,91,154,.08);
+    }
+    .lang-chip span {
+      font-size: .85rem;
+      font-weight: 500;
+    }
+
+    /* ── Slider ────────────────────────────────────────────────── */
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+    }
+    .range-val {
+      font-size: .9rem;
+      font-weight: 600;
+      min-width: 32px;
+      text-align: right;
+      color: var(--accent2);
+    }
+
+    /* ── Progress ──────────────────────────────────────────────── */
+    .progress-section {
+      display: none;
+    }
+    .progress-section.visible { display: block; }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-card-2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gradient);
+      border-radius: 99px;
+      transition: width .4s ease;
+    }
+    .progress-text {
+      font-size: .82rem;
+      color: var(--text-dim);
+      min-height: 1.2em;
+    }
+    .progress-pct {
+      float: right;
+      font-weight: 600;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ── Results ──────────────────────────────────────────────── */
+    .results-section {
+      display: none;
+    }
+    .results-section.visible { display: block; }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg-card-2);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .result-item .ri-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .result-item .ri-lang {
+      font-weight: 600;
+      font-size: .92rem;
+    }
+    .result-item .ri-size {
+      font-size: .78rem;
+      color: var(--text-dim);
+    }
+    .btn-download {
+      padding: 8px 18px;
+      font-size: .82rem;
+    }
+
+    /* ── Error ─────────────────────────────────────────────────── */
+    .error-msg {
+      background: rgba(255,60,60,.1);
+      border: 1px solid rgba(255,60,60,.25);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      color: #ff7070;
+      font-size: .85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    /* ── Spinner ──────────────────────────────────────────────── */
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,.15);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--text-dim);
+      font-size: .75rem;
+    }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .app-wrapper { padding: 24px 12px 60px; }
+      .card { padding: 20px 16px; }
+      .input-group { flex-direction: column; }
+      input[type="number"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ── Header ────────────────────────────────────────────── -->
+  <header class="header">
+    <img src="/logo" alt="Dramo Club" class="header-logo" id="headerLogo">
+    <h1>Trailer Generator</h1>
+    <p>Create branded trailers for your TV shows in multiple languages</p>
+  </header>
+
+  <!-- ── 1. Folder Path ───────────────────────────────────── -->
+  <section class="card" id="cardPath">
+    <div class="card-title"><span class="dot"></span> Episodes Folder</div>
+
+    <label for="folderPath">Paste the full path to your episodes folder</label>
+    <div class="input-group">
+      <input type="text" id="folderPath"
+             placeholder='e.g. C:\Users\Media\Desktop\series\My Show'
+             autocomplete="off" spellcheck="false">
+      <button class="btn btn-outline" id="btnScan" onclick="scanFolder()">
+        Scan
+      </button>
+    </div>
+
+    <div class="error-msg" id="scanError"></div>
+
+    <div class="scan-info" id="scanInfo">
+      <div class="series-name" id="seriesName"></div>
+      <div class="meta" id="seriesMeta"></div>
+    </div>
+  </section>
+
+  <!-- ── 2. Settings ──────────────────────────────────────── -->
+  <section class="card" id="cardSettings" style="opacity:.4; pointer-events:none;">
+    <div class="card-title"><span class="dot"></span> Trailer Settings</div>
+
+    <label>Generation Mode</label>
+    <div class="lang-grid" style="margin-bottom: 24px;">
+      <label class="lang-chip checked" id="modeTrailerChip">
+        <input type="radio" name="genMode" value="trailer" checked
+               onchange="toggleMode('trailer')">
+        <span>Random Trailer (Clips)</span>
+      </label>
+      <label class="lang-chip" id="modeFullChip">
+        <input type="radio" name="genMode" value="full"
+               onchange="toggleMode('full')">
+        <span>Full Episodes (Individual)</span>
+      </label>
+      <label class="lang-chip" id="modeReupChip">
+        <input type="radio" name="genMode" value="reup"
+               onchange="toggleMode('reup')">
+        <span>Reup (Zoom + Speed Ramp + CTA)</span>
+      </label>
+    </div>
+
+    <label>Languages to generate</label>
+    <div class="lang-grid" id="langGrid">
+      <!-- populated by JS -->
+    </div>
+
+    <label id="numEpLabel" for="numEpisodes">Number of episodes to use</label>
+    <div class="range-row">
+      <input type="range" id="numEpisodes" min="1" max="50" value="10"
+             oninput="document.getElementById('numEpVal').textContent=this.value">
+      <span class="range-val" id="numEpVal">10</span>
+    </div>
+
+    <div id="clipDurContainer">
+      <label for="clipDuration">Clip length per episode (seconds)</label>
+      <div class="range-row">
+        <input type="range" id="clipDuration" min="2" max="15" value="5"
+               oninput="document.getElementById('clipDurVal').textContent=this.value">
+        <span class="range-val" id="clipDurVal">5</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnGenerate" onclick="startGeneration()"
+            style="width:100%; margin-top:8px;">
+      Generate Trailer
+    </button>
+  </section>
+
+  <!-- ── 3. TTS Narration (NEW) ──────────────────────────── -->
+  <section class="card" id="cardNarration">
+    <div class="card-title"><span class="dot"></span> 🎙️ Add Narration (Optional)</div>
+    
+    <label>Quick Templates (Click to use)</label>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+      <button class="btn btn-outline" style="padding:8px 16px; font-size:.8rem;" onclick="loadTemplate('mystery_thriller')">🔍 Mystery</button>
+      <button class="btn btn-outline" style="padding:8px 16px; font-size:.8rem;" onclick="loadTemplate('romance_drama')">❤️ Romance</button>
+      <button class="btn btn-outline" style="padding:8px 16px; font-size:.8rem;" onclick="loadTemplate('action_adventure')">💥 Action</button>
+      <button class="btn btn-outline" style="padding:8px 16px; font-size:.8rem;" onclick="loadTemplate('comedy_lighthearted')">😄 Comedy</button>
+      <button class="btn btn-outline" style="padding:8px 16px; font-size:.8rem;" onclick="loadTemplate('family_drama')">👨‍👩‍👧 Family</button>
+      <button class="btn btn-outline" style="padding:8px 16px; font-size:.8rem;" onclick="loadTemplate('crime_investigation')">🔎 Crime</button>
+      <button class="btn btn-outline" style="padding:8px 16px; font-size:.8rem;" onclick="loadTemplate('short_teaser_30sec')">⚡ 30sec</button>
+    </div>
+    
+    <div style="margin-bottom:16px; padding:12px; background:rgba(33,150,243,.1); border:1px solid rgba(33,150,243,.3); border-radius:var(--radius-sm); font-size:.85rem; color:#64b5f6;">
+      <strong>�️ Narration Mode:</strong> Enter text for Russian and Uzbek. Narration will be added to generated trailers automatically!
+    </div>
+    
+    <label>Russian Narration (Русский)</label>
+    <textarea id="narrationTextRU" 
+              placeholder="Введите текст на русском языке..."
+              style="width:100%; min-height:120px; background:var(--bg-card-2); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font-family:inherit; font-size:.9rem; padding:12px 16px; resize:vertical; outline:none; transition:border-color var(--transition), box-shadow var(--transition); margin-bottom:12px;"
+              onfocus="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 0 3px rgba(245,91,154,.15)';"
+              onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"></textarea>
+
+    <label>Uzbek Narration (O'zbek)</label>
+    <textarea id="narrationTextUZ" 
+              placeholder="O'zbek tilida matn kiriting..."
+              style="width:100%; min-height:120px; background:var(--bg-card-2); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font-family:inherit; font-size:.9rem; padding:12px 16px; resize:vertical; outline:none; transition:border-color var(--transition), box-shadow var(--transition); margin-bottom:12px;"
+              onfocus="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 0 3px rgba(245,91,154,.15)';"
+              onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"></textarea>
+
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <div style="flex:1;">
+        <label for="narrationGender">Voice Gender</label>
+        <select id="narrationGender" style="width:100%; background:var(--bg-card-2); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font-family:inherit; font-size:.9rem; padding:12px 16px; outline:none;">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+    </div>
+    
+    <div style="margin-top:12px; padding:10px; background:rgba(33,150,243,.1); border:1px solid rgba(33,150,243,.3); border-radius:var(--radius-sm); font-size:.8rem; color:#64b5f6;">
+      💡 <strong>Tip:</strong> Use templates as starting points! Customize with your series details for best results.
+    </div>
+  </section>
+
+  <!-- ── 3. Progress ──────────────────────────────────────── -->
+  <section class="card progress-section" id="progressCard">
+    <div class="card-title"><span class="dot"></span> Progress</div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-text">
+      <span id="progressMsg">Starting...</span>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+  </section>
+
+  <!-- ── 4. Results ───────────────────────────────────────── -->
+  <section class="card results-section" id="resultsCard">
+    <div class="card-title"><span class="dot"></span> Results</div>
+    <div id="resultsList"></div>
+  </section>
+
+  <div class="footer">
+    Powered by <a href="https://www.dramo.club" target="_blank">www.dramo.club</a>
+  </div>
+
+</div>
+
+<script>
+// ── State ───────────────────────────────────────────────────
+let scannedData = null;
+let pollTimer   = null;
+
+// ── Scan folder ─────────────────────────────────────────────
+async function scanFolder() {
+  const folder = document.getElementById('folderPath').value.trim();
+  const errEl  = document.getElementById('scanError');
+  const infoEl = document.getElementById('scanInfo');
+  const btnEl  = document.getElementById('btnScan');
+
+  errEl.classList.remove('visible');
+  infoEl.classList.remove('visible');
+
+  if (!folder) {
+    showError(errEl, 'Please enter a folder path.');
+    return;
+  }
+
+  btnEl.disabled = true;
+  btnEl.innerHTML = '<span class="spinner"></span>';
+
+  try {
+    const res = await fetch('/api/scan', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({folder}),
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      showError(errEl, data.error || 'Scan failed');
+      return;
+    }
+
+    scannedData = data;
+
+    // Show info
+    document.getElementById('seriesName').textContent = data.series_name;
+    document.getElementById('seriesMeta').textContent =
+      `${data.total_episodes} episodes found · ` +
+      `${data.available_languages.map(l => l.name).join(', ')}`;
+    infoEl.classList.add('visible');
+
+    // Populate languages
+    const grid = document.getElementById('langGrid');
+    grid.innerHTML = '';
+    data.available_languages.forEach(lang => {
+      const chip = document.createElement('label');
+      chip.className = 'lang-chip checked';
+      chip.innerHTML = `
+        <input type="checkbox" value="${lang.code}" checked
+               onchange="this.parentElement.classList.toggle('checked', this.checked)">
+        <span>${lang.name}</span>`;
+      grid.appendChild(chip);
+    });
+
+    // Update slider max
+    const slider = document.getElementById('numEpisodes');
+    slider.max = data.total_episodes;
+    slider.value = Math.min(10, data.total_episodes);
+    document.getElementById('numEpVal').textContent = slider.value;
+
+    // Enable settings
+    const card = document.getElementById('cardSettings');
+    card.style.opacity = '1';
+    card.style.pointerEvents = 'auto';
+
+  } catch (err) {
+    showError(errEl, 'Network error: ' + err.message);
+  } finally {
+    btnEl.disabled = false;
+    btnEl.innerHTML = 'Scan';
+  }
+}
+
+// ── Mode Toggle ───────────────────────────────────────────
+function toggleMode(mode) {
+  const isTrailer = (mode === 'trailer');
+  document.getElementById('modeTrailerChip').classList.toggle('checked', mode === 'trailer');
+  document.getElementById('modeFullChip').classList.toggle('checked', mode === 'full');
+  document.getElementById('modeReupChip').classList.toggle('checked', mode === 'reup');
+  document.getElementById('clipDurContainer').style.display = isTrailer ? 'block' : 'none';
+  document.getElementById('numEpLabel').textContent = isTrailer ? 'Number of episodes to use' : 'Number of episodes to process';
+}
+
+// ── Start generation ────────────────────────────────────────
+async function startGeneration() {
+  const folder   = document.getElementById('folderPath').value.trim();
+  const numEps   = parseInt(document.getElementById('numEpisodes').value);
+  const clipDur  = parseInt(document.getElementById('clipDuration').value);
+  const langEls  = document.querySelectorAll('#langGrid input:checked');
+  const languages = Array.from(langEls).map(el => el.value);
+  const mode     = document.querySelector('input[name="genMode"]:checked').value;
+
+  // Get narration data
+  const narrationRU = document.getElementById('narrationTextRU').value.trim();
+  const narrationUZ = document.getElementById('narrationTextUZ').value.trim();
+  const narrationGender = document.getElementById('narrationGender').value;
+
+  if (!languages.length) {
+    alert('Please select at least one language.');
+    return;
+  }
+
+  const btn = document.getElementById('btnGenerate');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Generating...';
+
+  // Show progress
+  document.getElementById('progressCard').classList.add('visible');
+  document.getElementById('resultsCard').classList.remove('visible');
+  document.getElementById('progressBar').style.width = '0%';
+  document.getElementById('progressMsg').textContent = 'Starting...';
+  document.getElementById('progressPct').textContent = '0%';
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        folder, 
+        num_episodes: numEps, 
+        languages, 
+        clip_duration: clipDur, 
+        mode,
+        narration_ru: narrationRU,
+        narration_uz: narrationUZ,
+        narration_gender: narrationGender
+      }),
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.error || 'Failed to start');
+      btn.disabled = false;
+      btn.innerHTML = 'Generate Trailer';
+      return;
+    }
+
+    // Start polling
+    pollProgress();
+
+  } catch (err) {
+    alert('Network error: ' + err.message);
+    btn.disabled = false;
+    btn.innerHTML = 'Generate Trailer';
+  }
+}
+
+// ── Poll progress ───────────────────────────────────────────
+function pollProgress() {
+  if (pollTimer) clearInterval(pollTimer);
+
+  pollTimer = setInterval(async () => {
+    try {
+      const res  = await fetch('/api/progress');
+      const data = await res.json();
+
+      document.getElementById('progressBar').style.width = data.percent + '%';
+      document.getElementById('progressMsg').textContent = data.message || '';
+      document.getElementById('progressPct').textContent = data.percent + '%';
+
+      if (!data.running) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+
+        const btn = document.getElementById('btnGenerate');
+        btn.disabled = false;
+        btn.innerHTML = 'Generate Trailer';
+
+        if (data.error) {
+          alert('Error: ' + data.error);
+        } else if (data.result_files && data.result_files.length) {
+          showResults(data.result_files);
+        }
+      }
+    } catch (e) { /* ignore transient errors */ }
+  }, 800);
+}
+
+// ── Show results ────────────────────────────────────────────
+function showResults(files) {
+  const card = document.getElementById('resultsCard');
+  const list = document.getElementById('resultsList');
+
+  list.innerHTML = '';
+  files.forEach(f => {
+    const item = document.createElement('div');
+    item.className = 'result-item';
+    item.innerHTML = `
+      <div class="ri-info">
+        <div class="ri-lang">${f.language}</div>
+        <div class="ri-size">${f.filename} · ${f.size_mb} MB</div>
+      </div>
+      <a class="btn btn-primary btn-download"
+         href="/api/download/${encodeURIComponent(f.filename)}">
+        Download
+      </a>`;
+    list.appendChild(item);
+  });
+
+  card.classList.add('visible');
+}
+
+// ── Helpers ─────────────────────────────────────────────────
+function showError(el, msg) {
+  el.textContent = msg;
+  el.classList.add('visible');
+}
+
+// ── Load Narration Template (NEW) ───────────────────────────
+const narrationTemplates = {
+  "mystery_thriller": "Imagine waking up in a world where nothing is as it seems. Meet our hero, an ordinary person thrust into an extraordinary situation. When a mysterious event shatters their reality, they must uncover the truth before it's too late. Every clue leads to more questions. Every answer reveals a darker secret. Racing against time, they discover that the real danger was closer than they ever imagined. And just when they think they've found the truth, everything changes. Don't miss what happens next! Watch the complete series with premium dubbing on Dramo Club dot com.",
+  
+  "romance_drama": "What would you do if you fell in love with someone you could never have? Meet our protagonist, someone who's given up on love, until fate intervenes. When they meet that special someone, everything changes. But love is never simple. As their connection deepens, they face impossible choices. Will they follow their heart and risk everything? Or walk away from the love of their life? Experience the emotional journey as they discover that true love is worth fighting for, no matter the cost. Stream all episodes with crystal-clear dubbing exclusively on Dramo Club. Your next obsession awaits!",
+  
+  "action_adventure": "One person. One mission. Zero chance of survival. Our hero was just living an ordinary life until everything went wrong. Betrayed, abandoned, and left with nothing to lose. Now they're on the run, hunted by powerful enemies. With nowhere to turn and time running out, they must fight back. Armed with determination and skill, they tear through every obstacle, uncovering a conspiracy that goes deeper than anyone imagined. But when they discover who's really behind it all, the truth will shake them to their core. Witness the explosive action! Binge the entire series in stunning quality with professional dubbing on Dramo Club. The adventure starts now!",
+  
+  "comedy_lighthearted": "Ever wondered what happens when ordinary people find themselves in the most ridiculous situations? Meet our lovable characters who are about to have the craziest adventure of their lives. From hilarious misunderstandings to unexpected friendships, every moment is packed with laughter. Watch as they navigate through chaos, creating unforgettable memories along the way. With witty dialogue and heartwarming moments, this series will have you laughing from start to finish. Ready for a good time? Watch all episodes with top-quality dubbing on Dramo Club dot com. Get ready to laugh until it hurts!",
+  
+  "family_drama": "Family. It's complicated, messy, and sometimes painful. But it's also where we find our greatest strength. Follow this family as they navigate life's challenges together. From secrets that threaten to tear them apart to moments of unconditional love that bring them closer. Every member has a story. Every story reveals a truth. Watch as they learn that no matter how far apart they drift, family is the bond that can never be broken. Experience the heartwarming journey! Stream the complete series with premium dubbing in multiple languages on Dramo Club. Because family matters.",
+  
+  "crime_investigation": "A crime that shocked the nation. A detective determined to find the truth. When a mysterious case lands on their desk, they know this is unlike anything they've faced before. Every piece of evidence leads to more questions. Every witness has something to hide. As they dig deeper into the investigation, they uncover a web of lies, corruption, and betrayal. The closer they get to the truth, the more dangerous it becomes. In a race against time, they must solve the case before the killer strikes again. Can they catch the culprit before it's too late? Unravel the mystery! Watch the thrilling series with professional dubbing on Dramo Club. The truth is waiting.",
+  
+  "short_teaser_30sec": "One moment. One choice. Everything changes. Watch as ordinary people face extraordinary circumstances. Love, betrayal, secrets, and lies. Every episode brings shocking twists you won't see coming. This is the series everyone's obsessed with. Ready to find out why? Stream now on Dramo Club with premium dubbing. Your next addiction starts here!"
+};
+
+function loadTemplate(templateId) {
+  const textareaRU = document.getElementById('narrationTextRU');
+  const textareaUZ = document.getElementById('narrationTextUZ');
+  const template = narrationTemplates[templateId];
+  
+  if (template) {
+    // Load template into Russian textarea as starting point
+    textareaRU.value = template;
+    textareaRU.focus();
+    
+    // Add placeholder for Uzbek
+    textareaUZ.placeholder = "Translate the Russian text to Uzbek / Rus tilidan o'zbek tiliga tarjima qiling...";
+    
+    // Visual feedback
+    textareaRU.style.borderColor = 'var(--accent)';
+    textareaRU.style.boxShadow = '0 0 0 3px rgba(245,91,154,.15)';
+    setTimeout(() => {
+      textareaRU.style.borderColor = 'var(--border)';
+      textareaRU.style.boxShadow = 'none';
+    }, 1000);
+  }
+}
+
+// Enter → scan
+document.getElementById('folderPath').addEventListener('keydown', e => {
+  if (e.key === 'Enter') scanFolder();
+});
+</script>
+
+</body>
+</html>
